@@ -6,7 +6,7 @@ Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, gh
 
 Web: https://ductrinhj080403-png.github.io/app-ia-em/
 
-Trang đã lên mạng nhưng **chưa đăng ký được**: `public/config.js` còn trống, cần làm phần cài đặt Firebase bên dưới.
+Trang đã nối với project Firebase `dem-di-e-60463`. Đăng ký được sau khi bật Authentication và tạo Firestore (bước 2, 3, 5 bên dưới).
 
 Đã kiểm tra trên trình giả lập Firebase. Chưa kiểm tra: đăng nhập Google và chạy trên Firebase thật.
 
