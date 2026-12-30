@@ -6,9 +6,9 @@ Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, gh
 
 Web: https://ductrinhj080403-png.github.io/app-ia-em/
 
-Trang đã nối với project Firebase `dem-di-e-60463`. Đăng ký được sau khi bật Authentication và tạo Firestore (bước 2, 3, 5 bên dưới).
+Trang đã nối với project Firebase `dem-di-e-60463` và đăng ký được.
 
-Đã kiểm tra trên trình giả lập Firebase. Chưa kiểm tra: đăng nhập Google và chạy trên Firebase thật.
+Đã kiểm tra trên trình giả lập Firebase. Trên Firebase thật đã kiểm tra đăng nhập email và các quy tắc đọc ghi cơ bản. Chưa bấm thử nút Google và chưa thử trên điện thoại thật.
 
 Giới hạn hiện tại:
 
