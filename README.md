@@ -4,7 +4,9 @@ Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, gh
 
 ## Tình trạng
 
-Chưa đưa lên mạng: `public/config.js` còn trống, cần làm phần cài đặt Firebase bên dưới.
+Web: https://ductrinhj080403-png.github.io/app-ia-em/
+
+Trang đã lên mạng nhưng **chưa đăng ký được**: `public/config.js` còn trống, cần làm phần cài đặt Firebase bên dưới.
 
 Đã kiểm tra trên trình giả lập Firebase. Chưa kiểm tra: đăng nhập Google và chạy trên Firebase thật.
 
@@ -30,9 +32,18 @@ Giới hạn hiện tại:
 2. Authentication → Sign-in method: bật **Google** và **Email/Password**.
 3. Firestore Database → Create database (`asia-southeast1`, production mode) → tab Rules: dán nội dung `firestore.rules` → Publish.
 4. Project settings → Your apps → `</>`: đăng ký web app, dán `firebaseConfig` vào `public/config.js` thay cho `null`.
-5. Đưa thư mục `public/` lên một dịch vụ web tĩnh, rồi thêm tên miền đó vào Authentication → Settings → Authorized domains.
+5. Authentication → Settings → Authorized domains: thêm `ductrinhj080403-png.github.io`.
 
 `firebaseConfig` của web được phép công khai. Đừng bao giờ commit file service account hay mật khẩu.
+
+## Cập nhật trang web
+
+GitHub Pages lấy trang từ nhánh `gh-pages`, là bản sao của thư mục `public/`. Sau khi sửa và commit trên `main`:
+
+```
+git fetch origin gh-pages
+git push origin "$(git commit-tree HEAD:public -p origin/gh-pages -m 'Publish'):refs/heads/gh-pages"
+```
 
 ## Kiểm tra
 
