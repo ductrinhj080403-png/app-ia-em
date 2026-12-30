@@ -148,14 +148,32 @@ async function signUp(p, name, email) {
   assert.deepStrictEqual(await cards(a), ['Bạn=1']);
   step('đăng xuất rồi đăng nhập lại');
 
-  const zalo = await browser.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36 Zalo' });
-  const z = await zalo.newPage();
-  await z.route('**/*.js', r => r.request().url().endsWith('/open-external.js') ? r.continue() : r.abort());
-  await z.goto(BASE + '#moi=abc.12345678');
-  assert.ok(await z.isHidden('#external')); // chỉ chuyển với trang https
-  await zalo.close();
   assert.ok(await a.isHidden('#external'));
   step('trình duyệt thường không thấy khung mở ngoài');
+
+  // Link bấm trong Zalo trên Android: tự chuyển ra ngoài, kể cả khi mạng chậm, và trang vẫn phải chạy.
+  const zalo = await browser.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36 Zalo' });
+  await zalo.route('https://app.test/**', async r => {
+    const name = path.basename(new URL(r.request().url()).pathname) || 'index.html';
+    if (name === 'app.js') await new Promise(done => setTimeout(done, 1500));
+    const body = name === 'config.js' ? 'export const firebaseConfig = null;' : fs.readFileSync(path.join(PUBLIC, name));
+    await r.fulfill({ contentType: TYPES[path.extname(name)], body });
+  });
+  await zalo.route('https://www.gstatic.com/firebasejs/**', r => r.fulfill({
+    contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' },
+    body: fs.readFileSync(path.join(SDK, path.basename(r.request().url())))
+  }));
+  const z = await zalo.newPage();
+  const redirects = [];
+  z.on('request', r => { if (r.url().startsWith('intent:')) redirects.push(r.url()); });
+  await z.goto('https://app.test/#moi=abc.12345678', { waitUntil: 'commit' });
+  await z.waitForSelector('#setup', { state: 'visible', timeout: 15000 });
+  await z.waitForTimeout(1500);
+  assert.ok(await z.isVisible('#external'));
+  assert.match(await z.getAttribute('#openOutside', 'href'), /^intent:\/\/app\.test\/#moi=abc\.12345678#Intent;/);
+  assert.strictEqual(redirects.length, 1);
+  await zalo.close();
+  step('mở trong Zalo: tự chuyển một lần, trang không bị kẹt');
 
   assert.deepStrictEqual(errors, []);
   step('không có lỗi trên trang');
