@@ -100,7 +100,7 @@ function bindAuth() {
         await signInWithEmailAndPassword(auth, email, password);
       }
       $("password").value = "";
-    } catch (e) { $("authError").textContent = authMessage(e); }
+    } catch (e) { pendingName = ""; $("authError").textContent = authMessage(e); }
     finally { $("submit").disabled = false; }
   };
   $("forgot").onclick = async () => {
@@ -250,7 +250,7 @@ async function acceptInvite() {
 }
 function rotateCode() {
   const code = newCode();
-  setDoc(doc(db, "users", me.uid, "private", "invite"), { code }).catch(failed);
+  setDoc(doc(db, "users", me.uid, "private", "invite"), { code }).catch(e => { failed(e); prepareAccount(); });
   setInviteCode(code);
 }
 function unlink(uid) {
@@ -259,7 +259,7 @@ function unlink(uid) {
   batch.delete(doc(db, "users", me.uid, "viewers", uid));
   batch.delete(doc(db, "users", uid, "viewers", me.uid));
   batch.set(doc(db, "users", me.uid, "private", "invite"), { code });
-  batch.commit().catch(failed);
+  batch.commit().catch(e => { failed(e); prepareAccount(); });
   setInviteCode(code);
 }
 
@@ -480,6 +480,7 @@ function bindApp() {
     const t = new Date($("back").value).getTime();
     if (!Number.isFinite(t)) return note("Chọn ngày và giờ trước khi ghi bù.");
     if (t > Date.now()) return note("Thời điểm này chưa tới. Chọn một giờ đã qua.");
+    if (t < new Date(2000, 0, 1).getTime()) return note("Kiểm tra lại năm: chỉ ghi bù được từ năm 2000 trở đi.");
     add(t);
     $("back").value = ""; note("Đã ghi bù.");
     selDay = dayKey(new Date(t)); view = monthKey(new Date(t));

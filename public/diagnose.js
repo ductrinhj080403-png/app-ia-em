@@ -74,7 +74,7 @@ export function diagnose(all, now = new Date()) {
     return list.length > 0 && (list.length < 3 || typed.filter(e => e.k <= 2).length > typed.length / 2);
   };
   const longConstipation = [0, 1, 2].every(constipatedWeek);
-  if (longConstipation) { doctor = true; notes.push("Dấu hiệu táo bón kéo dài 3 tuần liền. Nên hỏi bác sĩ."); }
+  if (longConstipation) { doctor = true; notes.push("Theo những lần đã ghi, táo bón kéo dài 3 tuần liền. Nếu đúng vậy chứ không phải quên ghi thì nên hỏi bác sĩ."); }
 
   const last = entries.reduce((max, e) => Math.max(max, e.t), 0);
   const gap = last ? Math.floor((now.getTime() - last) / 864e5) : 0;

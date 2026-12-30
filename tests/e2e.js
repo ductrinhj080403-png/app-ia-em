@@ -65,6 +65,14 @@ async function signUp(p, name, email) {
   assert.strictEqual(await a.textContent('#verdict'), 'Chưa đủ dữ liệu');
   assert.deepStrictEqual(await a.$$eval('#dist b', x => x.map(e => e.textContent)), ['0', '0', '0', '1', '0', '0', '0']);
   step('chẩn đoán đếm đúng loại và chờ đủ dữ liệu');
+  await a.click('#backBox summary');
+  await a.fill('#back', '0026-01-01T10:00');
+  await a.click('#addBack');
+  await settle(a);
+  assert.match(await a.textContent('#notice'), /từ năm 2000/);
+  assert.strictEqual(await a.inputValue('#back'), '0026-01-01T10:00');
+  assert.strictEqual(await a.textContent('#sTotal'), '1');
+  step('ghi bù gõ nhầm năm bị chặn');
 
   const link = await a.inputValue('#link');
   assert.match(link, /#moi=\w+\.\w{20}$/);

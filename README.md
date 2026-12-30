@@ -2,6 +2,18 @@
 
 Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, ghi từng lần (kèm loại phân theo thang Bristol), xem thống kê, lịch tháng và phần chẩn đoán tham khảo theo hình dạng và số lần, gửi link mời để hai người chung sổ.
 
+## Tình trạng
+
+Chưa đưa lên mạng: `public/config.js` còn trống, cần làm phần cài đặt Firebase bên dưới.
+
+Đã kiểm tra trên trình giả lập Firebase. Chưa kiểm tra: đăng nhập Google và chạy trên Firebase thật.
+
+Giới hạn hiện tại:
+
+- Link mời dùng được nhiều lần. Ai có link đều vào chung sổ và xem được toàn bộ nhật ký của bạn. Chung sổ xong, hoặc khi người kia tự ngừng chia sẻ, nên bấm **Đổi link mời**.
+- Chưa có chức năng xóa tài khoản.
+- Phần chẩn đoán coi như bạn đã ghi đủ mọi lần, và chỉ để tham khảo.
+
 ## Trong repo
 
 | Đường dẫn | Nội dung |
