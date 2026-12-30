@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    // Tôi được xem sổ của uid khi có tên trong danh sách người xem của họ.
+    function isViewer(uid) {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(uid)/viewers/$(request.auth.uid));
+    }
+
+    match /users/{uid} {
+      // Chỉ có tên hiển thị; cần đọc được để trang mời hiện tên. Không liệt kê được.
+      allow get: if signedIn();
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40;
+
+      // Mã mời: chỉ chủ sổ đọc được.
+      match /private/{docId} {
+        allow read, write: if isMe(uid);
+      }
+
+      // Nhật ký theo tháng.
+      match /months/{month} {
+        allow read: if isMe(uid) || isViewer(uid);
+        allow create, update: if isMe(uid)
+          && month.matches('^[0-9]{4}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['e'])
+          && request.resource.data.e is map;
+        allow delete: if isMe(uid);
+      }
+
+      // Ai được xem sổ này.
+      match /viewers/{viewer} {
+        allow read: if isMe(uid) || isMe(viewer);
+        // Chủ sổ tự thêm người xem, hoặc người được mời tự thêm mình bằng đúng mã mời.
+        allow create, update: if request.resource.data.keys().hasOnly(['code', 'at'])
+          && (isMe(uid)
+              || (isMe(viewer)
+                  && request.resource.data.code == get(/databases/$(database)/documents/users/$(uid)/private/invite).data.code));
+        // Một trong hai người đều ngừng chia sẻ được.
+        allow delete: if isMe(uid) || isMe(viewer);
+      }
+    }
+  }
+}

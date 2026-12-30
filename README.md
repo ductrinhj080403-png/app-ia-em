@@ -1,1 +1,31 @@
-# app-ia-em
+# app-ia-em — Sổ đi ỉa
+
+Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, ghi từng lần (kèm loại phân theo thang Bristol), xem thống kê và lịch tháng, gửi link mời để hai người chung sổ.
+
+## Trong repo
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `public/` | Web app (HTML, CSS, JavaScript thuần), đây là phần đưa lên mạng |
+| `firestore.rules` | Luật bảo mật: ai đọc và ghi được gì |
+| `tests/` | Kiểm tra luật bảo mật và luồng chung sổ trên trình giả lập |
+| `claude-artifact/` | Bản đầu tiên chạy trên claude.ai, không có chung sổ |
+
+## Cài đặt Firebase
+
+1. Tạo project tại console.firebase.google.com.
+2. Authentication → Sign-in method: bật **Google** và **Email/Password**.
+3. Firestore Database → Create database (`asia-southeast1`, production mode) → tab Rules: dán nội dung `firestore.rules` → Publish.
+4. Project settings → Your apps → `</>`: đăng ký web app, dán `firebaseConfig` vào `public/config.js` thay cho `null`.
+5. Đưa thư mục `public/` lên một dịch vụ web tĩnh, rồi thêm tên miền đó vào Authentication → Settings → Authorized domains.
+
+`firebaseConfig` của web được phép công khai. Đừng bao giờ commit file service account hay mật khẩu.
+
+## Kiểm tra
+
+Cần Node, Java 21 trở lên và Chromium cho Playwright (`npx playwright install chromium`).
+
+```
+npm install
+npm test
+```

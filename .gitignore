@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.zip
+.env
+.env.*
+.firebase/
+.firebaserc
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
