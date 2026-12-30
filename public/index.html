@@ -26,6 +26,13 @@
   </header>
   <p id="notice" role="status" hidden></p>
 
+  <section class="panel invite" id="external" hidden>
+    <p><b>Bạn đang mở trang bên trong một ứng dụng khác.</b> Đăng nhập Google thường bị chặn ở đây.</p>
+    <a class="primary" id="openOutside">Mở bằng trình duyệt ngoài</a>
+    <p class="sub">Nút không chạy thì bấm dấu ⋯ ở góc màn hình, chọn <b>Mở bằng trình duyệt</b>. Hoặc chép link rồi dán vào Safari hay Chrome.</p>
+    <button type="button" class="plain" id="copyLink">Chép link</button>
+  </section>
+
   <p class="panel" id="loading">Đang tải…</p>
 
   <section class="panel" id="setup" hidden>
@@ -36,7 +43,6 @@
 
   <section class="panel" id="auth" hidden>
     <p id="pitch">Đếm số lần đi mỗi ngày, lưu theo tài khoản, và chung sổ với người ấy.</p>
-    <p class="sub" id="inapp" hidden>Bạn đang mở trang bên trong một ứng dụng chat. Đăng nhập Google thường bị chặn ở đây: hãy mở bằng Safari hoặc Chrome, hoặc đăng nhập bằng email.</p>
     <button type="button" class="primary" id="google">Tiếp tục với Google</button>
     <form id="form" novalidate>
       <div class="panel" style="padding:0">
@@ -147,6 +153,7 @@
     <footer>Chỉ bạn và những người bạn đã đồng ý chung sổ mới xem được nhật ký.</footer>
   </div>
 </main>
+<script type="module" src="open-external.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ Giới hạn hiện tại:
 | --- | --- |
 | `public/` | Web app (HTML, CSS, JavaScript thuần), đây là phần đưa lên mạng |
 | `public/diagnose.js` | Quy tắc đánh giá loại phân và số lần (tham khảo, không phải chẩn đoán y khoa) |
+| `public/open-external.js` | Chuyển link bấm trong Zalo, Messenger... ra trình duyệt ngoài (Android tự động, iPhone bằng nút) |
 | `firestore.rules` | Luật bảo mật: ai đọc và ghi được gì |
 | `tests/` | Kiểm tra quy tắc đánh giá, luật bảo mật và luồng chung sổ trên trình giả lập |
 | `claude-artifact/` | Bản đầu tiên chạy trên claude.ai, không có chung sổ |

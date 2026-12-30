@@ -148,6 +148,15 @@ async function signUp(p, name, email) {
   assert.deepStrictEqual(await cards(a), ['Bạn=1']);
   step('đăng xuất rồi đăng nhập lại');
 
+  const zalo = await browser.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/126 Mobile Safari/537.36 Zalo' });
+  const z = await zalo.newPage();
+  await z.route('**/*.js', r => r.request().url().endsWith('/open-external.js') ? r.continue() : r.abort());
+  await z.goto(BASE + '#moi=abc.12345678');
+  assert.ok(await z.isHidden('#external')); // chỉ chuyển với trang https
+  await zalo.close();
+  assert.ok(await a.isHidden('#external'));
+  step('trình duyệt thường không thấy khung mở ngoài');
+
   assert.deepStrictEqual(errors, []);
   step('không có lỗi trên trang');
   await browser.close();
