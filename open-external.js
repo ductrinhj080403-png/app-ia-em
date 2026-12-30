@@ -32,6 +32,10 @@ if (typeof document !== "undefined") {
     // Chỉ tự chuyển một lần, để bấm quay lại không bị đẩy đi tiếp.
     let tried = false;
     try { tried = sessionStorage.getItem("outside") === "1"; sessionStorage.setItem("outside", "1"); } catch { /* bộ nhớ bị chặn */ }
-    if (target.os === "android" && !tried) location.href = target.url;
+    // Đợi trang tải xong rồi mới chuyển: chuyển sớm sẽ làm trang ngừng tải giữa chừng.
+    if (target.os === "android" && !tried) {
+      const go = () => setTimeout(() => { location.href = target.url; }, 300);
+      if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+    }
   }
 }
