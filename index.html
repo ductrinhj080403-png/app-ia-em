@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ đi ỉa</title>
+<meta name="description" content="Đếm số lần đi ỉa mỗi ngày và chung sổ với người ấy.">
+<meta property="og:title" content="Sổ đi ỉa">
+<meta property="og:description" content="Đếm số lần đi ỉa mỗi ngày và chung sổ với người ấy.">
+<meta name="theme-color" content="#e7f0ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#122020" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Sổ đi ỉa</h1>
+      <p class="sub" id="who"></p>
+    </div>
+    <button type="button" class="plain" id="logout" hidden>Đăng xuất</button>
+  </header>
+  <p id="notice" role="status" hidden></p>
+
+  <p class="panel" id="loading">Đang tải…</p>
+
+  <section class="panel" id="setup" hidden>
+    <h2>App đang được cài đặt</h2>
+    <p>Chưa đăng ký được lúc này. Bạn quay lại sau nhé.</p>
+    <p class="sub">Chủ trang: dán cấu hình Firebase vào file <b>config.js</b>, xem hướng dẫn trong README.</p>
+  </section>
+
+  <section class="panel" id="auth" hidden>
+    <p id="pitch">Đếm số lần đi mỗi ngày, lưu theo tài khoản, và chung sổ với người ấy.</p>
+    <p class="sub" id="inapp" hidden>Bạn đang mở trang bên trong một ứng dụng chat. Đăng nhập Google thường bị chặn ở đây: hãy mở bằng Safari hoặc Chrome, hoặc đăng nhập bằng email.</p>
+    <button type="button" class="primary" id="google">Tiếp tục với Google</button>
+    <form id="form" novalidate>
+      <div class="panel" style="padding:0">
+        <label id="nameField" for="name">Tên hiển thị<input id="name" maxlength="40" autocomplete="nickname"></label>
+        <label for="email">Email<input id="email" type="email" autocomplete="email"></label>
+        <label for="password">Mật khẩu<input id="password" type="password" minlength="6"></label>
+        <button type="submit" class="plain" id="submit">Đăng nhập</button>
+      </div>
+    </form>
+    <p id="authError" role="alert" class="sub" style="color:var(--danger)"></p>
+    <button type="button" class="link" id="switch"></button>
+    <button type="button" class="link" id="forgot">Quên mật khẩu?</button>
+  </section>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:24px">
+    <section class="panel invite" id="invite" hidden>
+      <p id="inviteText"></p>
+      <div class="row">
+        <button type="button" class="plain" id="inviteNo">Để sau</button>
+        <button type="button" class="primary" id="inviteYes">Đồng ý chung sổ</button>
+      </div>
+    </section>
+
+    <section class="hero" aria-label="Hôm nay của bạn">
+      <div class="count"><span id="todayN">–</span><span>lần bạn đi hôm nay</span></div>
+      <button type="button" id="go">Vừa đi<br>xong +1</button>
+      <p class="sub" id="last"></p>
+    </section>
+
+    <section id="rate" hidden aria-label="Lần vừa ghi">
+      <p id="rateMsg" role="status"></p>
+      <div class="bristol" id="bristol"></div>
+      <div class="row">
+        <button type="button" class="plain" id="undo">Hoàn tác</button>
+        <button type="button" class="plain" id="done">Xong</button>
+      </div>
+    </section>
+
+    <section class="log">
+      <h2>Cùng nhau</h2>
+      <div class="people" id="people"></div>
+      <div class="panel">
+        <p>Gửi link mời cho người ấy. Người nhận bấm Đồng ý thì hai bên thấy số lần, giờ đi và loại phân của nhau.</p>
+        <button type="button" class="primary" id="sendInvite" disabled>Gửi link mời</button>
+        <label for="link">Link mời của bạn<input id="link" readonly></label>
+        <details>
+          <summary>Đang chung sổ với ai</summary>
+          <div id="shares" class="panel" style="padding:8px 0 0"></div>
+          <button type="button" class="link" id="newCode">Đổi link mời (link cũ hết hiệu lực)</button>
+        </details>
+      </div>
+    </section>
+
+    <h2 id="viewing"></h2>
+    <dl class="stats">
+      <div><dt>7 ngày qua</dt><dd id="sWeek">–</dd></div>
+      <div><dt>Tháng này</dt><dd id="sMonth">–</dd></div>
+      <div><dt>Chuỗi ngày</dt><dd id="sStreak">–</dd></div>
+      <div><dt>Tổng cộng</dt><dd id="sTotal">–</dd></div>
+    </dl>
+
+    <section class="panel diag" id="diag" aria-labelledby="diagTitle">
+      <h2 id="diagTitle">Chẩn đoán</h2>
+      <p class="verdict" id="verdict"></p>
+      <div class="dist" id="dist" role="list" aria-label="Số lần theo từng loại trong 7 ngày qua"></div>
+      <dl class="facts">
+        <dt>Hình dạng</dt><dd><b id="shapeTitle"></b><span class="sub" id="shapeDetail"></span></dd>
+        <dt>Số lần</dt><dd><b id="freqTitle"></b><span class="sub" id="freqDetail"></span></dd>
+      </dl>
+      <ul class="bullets" id="diagNotes"></ul>
+      <div id="adviceBox"><b>Nên làm</b><ul class="bullets" id="advice"></ul></div>
+      <details>
+        <summary>Khi nào cần đi khám ngay</summary>
+        <ul class="bullets">
+          <li>Phân có máu, hoặc đen như hắc ín.</li>
+          <li>Đau bụng hoặc đau hậu môn dữ dội.</li>
+          <li>Sốt cao, hoặc mất nước: khát nhiều, tiểu ít, choáng váng.</li>
+          <li>Sụt cân không rõ lý do, hoặc mệt kéo dài.</li>
+          <li>Thói quen đi thay đổi và kéo dài vài tuần.</li>
+        </ul>
+      </details>
+      <p class="sub">Đánh giá tự động từ những lần đã ghi, chỉ để tham khảo, không thay được bác sĩ.</p>
+    </section>
+
+    <section class="wall" aria-label="Lịch tháng">
+      <div class="wallhead">
+        <button type="button" class="plain" id="prev" aria-label="Tháng trước">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button type="button" class="plain" id="next" aria-label="Tháng sau">›</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="sub">Gạch càng đậm màu là đi càng nhiều. Chạm một ngày để xem lại.</p>
+    </section>
+
+    <section class="log">
+      <h2 id="dayTitle">Hôm nay</h2>
+      <ul id="list"></ul>
+      <p class="sub" id="empty"></p>
+      <details id="backBox">
+        <summary>Ghi bù lần đã quên</summary>
+        <div class="back">
+          <label for="back">Đi lúc nào<input type="datetime-local" id="back"></label>
+          <button type="button" class="plain" id="addBack">Ghi bù</button>
+        </div>
+      </details>
+    </section>
+
+    <footer>Chỉ bạn và những người bạn đã đồng ý chung sổ mới xem được nhật ký.</footer>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
