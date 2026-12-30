@@ -42,7 +42,7 @@ GitHub Pages lấy trang từ nhánh `gh-pages`, là bản sao của thư mục 
 
 ```
 git fetch origin gh-pages
-git push origin "$(git commit-tree HEAD:public -p origin/gh-pages -m 'Publish'):refs/heads/gh-pages"
+git push origin "$(git commit-tree HEAD:public -p FETCH_HEAD -m 'Publish'):refs/heads/gh-pages"
 ```
 
 ## Kiểm tra
