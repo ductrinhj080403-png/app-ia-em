@@ -97,6 +97,29 @@
       <div><dt>Tổng cộng</dt><dd id="sTotal">–</dd></div>
     </dl>
 
+    <section class="panel diag" id="diag" aria-labelledby="diagTitle">
+      <h2 id="diagTitle">Chẩn đoán</h2>
+      <p class="verdict" id="verdict"></p>
+      <div class="dist" id="dist" role="list" aria-label="Số lần theo từng loại trong 7 ngày qua"></div>
+      <dl class="facts">
+        <dt>Hình dạng</dt><dd><b id="shapeTitle"></b><span class="sub" id="shapeDetail"></span></dd>
+        <dt>Số lần</dt><dd><b id="freqTitle"></b><span class="sub" id="freqDetail"></span></dd>
+      </dl>
+      <ul class="bullets" id="diagNotes"></ul>
+      <div id="adviceBox"><b>Nên làm</b><ul class="bullets" id="advice"></ul></div>
+      <details>
+        <summary>Khi nào cần đi khám ngay</summary>
+        <ul class="bullets">
+          <li>Phân có máu, hoặc đen như hắc ín.</li>
+          <li>Đau bụng hoặc đau hậu môn dữ dội.</li>
+          <li>Sốt cao, hoặc mất nước: khát nhiều, tiểu ít, choáng váng.</li>
+          <li>Sụt cân không rõ lý do, hoặc mệt kéo dài.</li>
+          <li>Thói quen đi thay đổi và kéo dài vài tuần.</li>
+        </ul>
+      </details>
+      <p class="sub">Đánh giá tự động từ những lần đã ghi, chỉ để tham khảo, không thay được bác sĩ.</p>
+    </section>
+
     <section class="wall" aria-label="Lịch tháng">
       <div class="wallhead">
         <button type="button" class="plain" id="prev" aria-label="Tháng trước">‹</button>
@@ -120,7 +143,7 @@
       </details>
     </section>
 
-    <footer>Chỉ bạn và những người bạn đã đồng ý chung sổ mới xem được nhật ký. Loại 3–4 trên thang Bristol là bình thường. Nếu phân đen, có máu, hoặc thói quen đi thay đổi kéo dài vài tuần thì nên đi khám.</footer>
+    <footer>Chỉ bạn và những người bạn đã đồng ý chung sổ mới xem được nhật ký.</footer>
   </div>
 </main>
 <script type="module" src="app.js"></script>

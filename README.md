@@ -1,14 +1,15 @@
 # app-ia-em — Sổ đi ỉa
 
-Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, ghi từng lần (kèm loại phân theo thang Bristol), xem thống kê và lịch tháng, gửi link mời để hai người chung sổ.
+Web app đếm số lần đi ỉa: đăng nhập bằng Google hoặc email, ghi từng lần (kèm loại phân theo thang Bristol), xem thống kê, lịch tháng và phần chẩn đoán tham khảo theo hình dạng và số lần, gửi link mời để hai người chung sổ.
 
 ## Trong repo
 
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `public/` | Web app (HTML, CSS, JavaScript thuần), đây là phần đưa lên mạng |
+| `public/diagnose.js` | Quy tắc đánh giá loại phân và số lần (tham khảo, không phải chẩn đoán y khoa) |
 | `firestore.rules` | Luật bảo mật: ai đọc và ghi được gì |
-| `tests/` | Kiểm tra luật bảo mật và luồng chung sổ trên trình giả lập |
+| `tests/` | Kiểm tra quy tắc đánh giá, luật bảo mật và luồng chung sổ trên trình giả lập |
 | `claude-artifact/` | Bản đầu tiên chạy trên claude.ai, không có chung sổ |
 
 ## Cài đặt Firebase

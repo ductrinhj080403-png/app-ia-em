@@ -2,9 +2,10 @@
   "name": "app-ia-em",
   "private": true,
   "scripts": {
+    "test:unit": "node --test tests/diagnose.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-sodiia \"node tests/rules.test.mjs\"",
     "test:e2e": "firebase emulators:exec --only auth,firestore --project demo-sodiia \"node tests/e2e.js\"",
-    "test": "firebase emulators:exec --only auth,firestore --project demo-sodiia \"node tests/rules.test.mjs && node tests/e2e.js\""
+    "test": "npm run test:unit && firebase emulators:exec --only auth,firestore --project demo-sodiia \"node tests/rules.test.mjs && node tests/e2e.js\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "5.0.2",

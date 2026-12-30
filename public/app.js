@@ -9,6 +9,7 @@ import {
   FieldPath, waitForPendingWrites, terminate, clearIndexedDbPersistence
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { firebaseConfig } from "./config.js";
+import { diagnose } from "./diagnose.js";
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
@@ -301,8 +302,27 @@ function render() {
   $("sWeek").textContent = val(s.week); $("sMonth").textContent = val(s.month);
   $("sStreak").textContent = val(s.streak); $("sTotal").textContent = val(s.total);
   $("backBox").hidden = sel.uid !== me.uid;
+  renderDiagnosis(sel);
   renderWall(s.by);
   renderList(sel);
+}
+function renderDiagnosis(person) {
+  $("diagTitle").textContent = person.uid === me.uid ? "Chẩn đoán của bạn" : "Chẩn đoán của " + nameOf(person);
+  $("diag").hidden = !person.ready;
+  if (!person.ready) return;
+  const d = diagnose(person.entries);
+  $("diag").dataset.level = d.level;
+  $("verdict").textContent = d.title;
+  $("shapeTitle").textContent = d.shape.title; $("shapeDetail").textContent = d.shape.detail;
+  $("freqTitle").textContent = d.frequency.title; $("freqDetail").textContent = d.frequency.detail;
+  [...$("dist").children].forEach((cell, i) => {
+    cell.querySelector("b").textContent = d.byType[i];
+    cell.setAttribute("aria-label", "Loại " + (i + 1) + ", " + TYPES[i][0] + ": " + d.byType[i] + " lần");
+  });
+  const fill = (id, lines) => { $(id).textContent = ""; lines.forEach(t => $(id).appendChild(el("li", "", t))); };
+  fill("diagNotes", d.notes);
+  fill("advice", d.advice);
+  $("adviceBox").hidden = !d.advice.length;
 }
 function renderPeople() {
   const box = $("people");
@@ -408,10 +428,17 @@ function renderList(person) {
 
 /* ---------- thao tác ---------- */
 function closeRate() { pending = null; $("rate").hidden = true; }
+const icon = i => '<svg viewBox="0 0 40 24" fill="currentColor" aria-hidden="true">' + TYPES[i][1] + "</svg>";
 function bindApp() {
   TYPES.forEach((t, i) => {
+    const cell = el("div"); cell.setAttribute("role", "listitem");
+    cell.innerHTML = icon(i);
+    cell.append(el("b", "", "0"), el("small", "", "loại " + (i + 1)));
+    $("dist").appendChild(cell);
+  });
+  TYPES.forEach((t, i) => {
     const b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = '<svg viewBox="0 0 40 24" fill="currentColor" aria-hidden="true">' + t[1] + "</svg>";
+    b.innerHTML = icon(i);
     b.appendChild(document.createTextNode((i + 1) + ". " + t[0]));
     b.onclick = () => {
       if (!pending) return;

@@ -2,7 +2,7 @@
 :root{
   --tile:#e7f0ee; --grout:#d2e0dd; --surface:#ffffff; --ink:#33231a; --muted:#66605a;
   --brown:#8a5530; --duck:#f6c431; --duck-shade:#c99a12; --on-duck:#33231a; --danger:#a8382a;
-  --l1:#e6cdb4; --l2:#b9865c; --l3:#6f4225; --on-l1:#33231a; --on-l2:#1f140c; --on-l3:#fff6ee;
+  --ok:#2f7d4f; --watch:#c27c0e; --l1:#e6cdb4; --l2:#b9865c; --l3:#6f4225; --on-l1:#33231a; --on-l2:#1f140c; --on-l3:#fff6ee;
   --display:"Baloo 2",ui-rounded,"Segoe UI",sans-serif;
   --body:"Be Vietnam Pro",system-ui,sans-serif;
   color-scheme:light;
@@ -10,7 +10,7 @@
 @media (prefers-color-scheme:dark){:root{
   --tile:#122020; --grout:#1b2e2d; --surface:#1d3130; --ink:#f4ebe3; --muted:#a9b9b6;
   --brown:#d29a6a; --duck:#f6c431; --duck-shade:#9c780c; --on-duck:#2a1c12; --danger:#ff9a8a;
-  --l1:#5a4636; --l2:#96673f; --l3:#d9a372; --on-l1:#f7ede4; --on-l2:#fff6ee; --on-l3:#22150c;
+  --ok:#6fc48f; --watch:#f0ab3c; --l1:#5a4636; --l2:#96673f; --l3:#d9a372; --on-l1:#f7ede4; --on-l2:#fff6ee; --on-l3:#22150c;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -109,3 +109,21 @@ li.readonly{grid-template-columns:auto minmax(0,1fr)}
 .share{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .share span{min-width:0;overflow-wrap:anywhere}
 .share button{background:none;border:0;color:var(--danger);font-weight:700;min-height:40px}
+.diag{--state:var(--grout)}
+.diag[data-level="ok"]{--state:var(--ok)}
+.diag[data-level="watch"]{--state:var(--watch)}
+.diag[data-level="doctor"]{--state:var(--danger)}
+.verdict{border-left:8px solid var(--state);padding:2px 12px;font-family:var(--display);font-weight:800;font-size:25px;line-height:1.25}
+.dist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dist div{display:flex;flex-direction:column;align-items:center;background:var(--tile);border:2px solid transparent;border-radius:8px;padding:6px 0}
+.dist div:nth-child(3),.dist div:nth-child(4){border-color:var(--ok)}
+.dist svg{width:100%;max-width:38px;height:22px;color:var(--brown)}
+.dist b{font-family:var(--display);font-size:20px;line-height:1.2}
+.dist small{font-size:11px;color:var(--muted)}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
+.facts dt{font-size:14px;color:var(--muted)}
+.facts dd{margin:0;display:flex;flex-direction:column}
+.bullets{display:block;list-style:disc;padding-left:20px;margin:0}
+.bullets:empty{display:none}
+.bullets li{display:list-item;background:none;border-radius:0;padding:0}
+.diag details{border:2px solid var(--grout)}

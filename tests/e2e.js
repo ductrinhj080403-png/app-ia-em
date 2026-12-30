@@ -62,6 +62,9 @@ async function signUp(p, name, email) {
   assert.deepStrictEqual(await cards(a), ['Bạn=1']);
   assert.strictEqual(await a.$eval('#list select', s => s.value), '4');
   step('đăng ký, ghi một lần, chọn loại');
+  assert.strictEqual(await a.textContent('#verdict'), 'Chưa đủ dữ liệu');
+  assert.deepStrictEqual(await a.$$eval('#dist b', x => x.map(e => e.textContent)), ['0', '0', '0', '1', '0', '0', '0']);
+  step('chẩn đoán đếm đúng loại và chờ đủ dữ liệu');
 
   const link = await a.inputValue('#link');
   assert.match(link, /#moi=\w+\.\w{20}$/);
