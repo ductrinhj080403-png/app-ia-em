@@ -79,7 +79,6 @@ function authMessage(err) {
 }
 function bindAuth() {
   setMode(invite ? "up" : "in");
-  if (/FBAN|FBAV|Instagram|Zalo|Line\/|Messenger|; wv\)/i.test(navigator.userAgent)) $("inapp").hidden = false;
   if (invite) $("pitch").textContent = "Bạn được mời chung sổ. Đăng nhập hoặc tạo tài khoản để nhận lời.";
   $("switch").onclick = () => setMode(mode === "in" ? "up" : "in");
   $("google").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => {
